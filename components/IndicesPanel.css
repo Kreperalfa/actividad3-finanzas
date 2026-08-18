@@ -1,0 +1,40 @@
+.indices-card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.indices-title {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #0f766e;
+  margin-bottom: 1rem;
+}
+
+.indices-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.indices-table th {
+  background: #10b981;
+  color: #fff;
+  text-align: left;
+  padding: 10px;
+  font-weight: 600;
+}
+
+.indices-table td {
+  padding: 10px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.indices-table tr:nth-child(even) {
+  background: #f9fafb;
+}
+
+.indices-table tr:hover {
+  background: #ecfdf5;
+}

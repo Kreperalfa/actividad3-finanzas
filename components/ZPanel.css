@@ -1,0 +1,45 @@
+.z-card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.z-title {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #0f766e;
+  margin-bottom: 1rem;
+}
+
+.z-content p {
+  margin: 0.5rem 0;
+  font-size: 1rem;
+}
+
+.z-label {
+  font-weight: 600;
+  color: #374151;
+}
+
+.z-value {
+  font-weight: 700;
+  color: #111827;
+}
+
+.z-dictamen {
+  font-weight: 700;
+}
+
+.z-good {
+  color: #047857; /* verde */
+}
+
+.z-warning {
+  color: #d97706; /* amarillo */
+}
+
+.z-bad {
+  color: #dc2626; /* rojo */
+}

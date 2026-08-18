@@ -1,0 +1,31 @@
+.uploader {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.uploader-label {
+  font-weight: 600;
+  color: #0f766e;
+  font-size: 1rem;
+}
+
+.uploader-input {
+  padding: 0.6rem 1rem;
+  border: 2px dashed #10b981;
+  border-radius: 8px;
+  background: #f9fafb;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.uploader-input:hover {
+  background: #ecfdf5;
+  border-color: #0f766e;
+}
+
+.uploader-input:focus {
+  outline: none;
+  border-color: #0f766e;
+  background: #d1fae5;
+}

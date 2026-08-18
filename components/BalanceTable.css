@@ -1,0 +1,39 @@
+.table-container {
+  overflow-x: auto;
+}
+
+.balance-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.balance-table th {
+  background: #0f766e;
+  color: #fff;
+  text-align: left;
+  padding: 12px;
+  font-weight: 600;
+}
+
+.balance-table td {
+  padding: 10px 12px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.balance-table tr:nth-child(even) {
+  background: #f9fafb;
+}
+
+.descuadre-good {
+  color: #047857; /* verde */
+  font-weight: 600;
+}
+
+.descuadre-bad {
+  color: #dc2626; /* rojo */
+  font-weight: 600;
+}

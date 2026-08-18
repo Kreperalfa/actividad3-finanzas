@@ -1,24 +1,25 @@
 "use client";
 import { useState } from "react";
-import FileUploader from "../../components/FileUploader";
-import BalanceTable from "../../components/BalanceTable";
-import IndicesPanel from "../../components/IndicesPanel";
-import ZPanel from "../../components/ZPanel"; // ✅ nuevo panel para mostrar Z-score
-import { clasificarCuentas, validarBalance } from "../../lib/balance";
+import FileUploader from "../components/FileUploader";
+import BalanceTable from "../components/BalanceTable";
+import IndicesPanel from "../components/IndicesPanel";
+import ZPanel from "../components/ZPanel";
+import { clasificarCuentas, validarBalance } from "../lib/balance";
 import {
   razonCirculante,
   pruebaAcida,
   razonEndeudamiento,
   rotacionActivos,
   margenNeto,
-  apalancamientoInterno, // ✅ añadimos apalancamiento interno
-} from "../../lib/indices";
-import { calcularZ, dictamenZ } from "../../lib/predictivo"; // ✅ funciones de Fase 3
+  apalancamientoInterno,
+} from "../lib/indices";
+import { calcularZ, dictamenZ } from "../lib/predictivo";
+import "./UploadPage.css"; // Importa el CSS
 
 export default function UploadPage() {
   const [balance, setBalance] = useState(null);
   const [indices, setIndices] = useState(null);
-  const [zScore, setZScore] = useState(null); // ✅ nuevo estado para Z
+  const [zScore, setZScore] = useState(null);
   const [error, setError] = useState(null);
 
   const handleData = (data) => {
@@ -30,26 +31,23 @@ export default function UploadPage() {
       const pasivo = resultado.pasivo;
       const patrimonio = resultado.patrimonio;
 
-      // 🔎 Detectamos automáticamente según la descripción
       const ventas = parseFloat(data.find(c => c.descripcion_cuenta?.toLowerCase().includes("ventas"))?.monto) || 0;
       const costoVentas = parseFloat(data.find(c => c.descripcion_cuenta?.toLowerCase().includes("costo"))?.monto) || 0;
       const gastos = parseFloat(data.find(c => c.descripcion_cuenta?.toLowerCase().includes("gastos"))?.monto) || 0;
       const inventarios = parseFloat(data.find(c => c.descripcion_cuenta?.toLowerCase().includes("inventario"))?.monto) || 0;
       const depreciacion = parseFloat(data.find(c => c.descripcion_cuenta?.toLowerCase().includes("depreciacion"))?.monto) || 0;
 
-      // ✅ Utilidad neta correcta: restando también la depreciación
       const utilidadNeta = ventas - costoVentas - gastos - depreciacion;
 
       const indicesCalculados = {
         razonCirculante: razonCirculante(clasificado.activoCorriente, clasificado.pasivoCorriente),
         pruebaAcida: pruebaAcida(clasificado.activoCorriente, inventarios, clasificado.pasivoCorriente),
-        razonEndeudamiento: razonEndeudamiento(pasivo, activo), // ✅ Pasivo / Activo
+        razonEndeudamiento: razonEndeudamiento(pasivo, activo),
         rotacionActivos: rotacionActivos(ventas, activo),
         margenNeto: margenNeto(utilidadNeta, ventas),
-        apalancamientoInterno: apalancamientoInterno(pasivo, patrimonio), // ✅ añadido
+        apalancamientoInterno: apalancamientoInterno(pasivo, patrimonio),
       };
 
-      // ✅ Fase 3: cálculo de Z-score con análisis discriminante
       const Z = calcularZ({ ...clasificado, ...resultado });
       const dictamen = dictamenZ(Z);
 
@@ -63,14 +61,44 @@ export default function UploadPage() {
   };
 
   return (
-    <div>
-      <h1>Subir archivo de datos</h1>
-      <FileUploader onData={handleData} />
+    <div className="container">
+      <h1 className="title"> Análisis Financiero</h1>
+      <p className="subtitle">Sube tu archivo CSV y obtén automáticamente el balance, indicadores y análisis predictivo.</p>
 
-      {error && <p style={{ color: "red" }}>{error}</p>}
-      {balance && <BalanceTable balance={balance} />}
-      {indices && <IndicesPanel indices={indices} />}
-      {zScore && <ZPanel Z={zScore.Z} dictamen={zScore.dictamen} />} {/* ✅ muestra Z */}
+      <div className="card">
+        <h2 className="card-title">Subir archivo de datos</h2>
+        <FileUploader onData={handleData} />
+        {error && <p className="error">{error}</p>}
+      </div>
+
+      <div className="grid">
+        <div className="card">
+          <h3 className="card-title">Balance</h3>
+          {balance ? (
+            <BalanceTable balance={balance} />
+          ) : (
+            <p className="empty">Aún no se ha procesado un balance.</p>
+          )}
+        </div>
+
+        <div className="card">
+          <h3 className="card-title">Indicadores</h3>
+          {indices ? (
+            <IndicesPanel indices={indices} />
+          ) : (
+            <p className="empty">Se mostrarán aquí los ratios calculados.</p>
+          )}
+        </div>
+      </div>
+
+      <div className="card">
+        <h3 className="card-title">Z-score (Análisis predictivo)</h3>
+        {zScore ? (
+          <ZPanel Z={zScore.Z} dictamen={zScore.dictamen} />
+        ) : (
+          <p className="empty">El resultado del Z-score aparecerá aquí después del procesamiento.</p>
+        )}
+      </div>
     </div>
   );
 }

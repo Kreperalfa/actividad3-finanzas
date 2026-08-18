@@ -1,5 +1,6 @@
 "use client";
 import Papa from "papaparse";
+import "./FileUploader.css"; //  Importa el CSS
 
 export default function FileUploader({ onData }) {
   const handleFile = (event) => {
@@ -7,22 +8,25 @@ export default function FileUploader({ onData }) {
     if (!file) return;
 
     Papa.parse(file, {
-      header: true,          // Usa los encabezados del CSV
-      skipEmptyLines: true,  // Ignora filas vacías
+      header: true,
+      skipEmptyLines: true,
       complete: (results) => {
-        onData(results.data); // Envía los datos al padre
+        onData(results.data);
       },
     });
   };
 
   return (
-    <div>
-      <label htmlFor="csvInput">Subir archivo CSV:</label>
+    <div className="uploader">
+      <label htmlFor="csvInput" className="uploader-label">
+        Selecciona tu archivo CSV
+      </label>
       <input
         id="csvInput"
         type="file"
         accept=".csv"
         onChange={handleFile}
+        className="uploader-input"
       />
     </div>
   );
